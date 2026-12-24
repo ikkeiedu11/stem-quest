@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>今日の1本｜STEMクエスト</title><meta name="description" content="質のいい学習動画を、順番に。STEMクエスト試作公開版。"><link rel="stylesheet" href="style.css"></head><body>
 <header><div class="header-in"><span class="brand">STEMクエスト</span><span class="tag">ベストな学習動画を、順番に。毎日1本</span><nav><a href="index.html">ホーム</a><a href="today.html">今日の1本</a><a href="quests.html">クエスト地図</a><a href="record.html">記録カード</a><a href="parents.html">保護者の方へ</a><a href="policy.html">安全・選定方針</a></nav></div></header>
-<div class="trial"><div class="trial-in">試作公開版です。会員登録や個人情報の入力はありません。</div></div><main><h1>今日の1本</h1><p class="lead">公開中の6本から、日付に合わせて1本を提示します。同じ動画を繰り返し見ることも、復習として大切です。</p>
+<div class="trial"><div class="trial-in">試作公開版です。会員登録や個人情報の入力はありません。</div></div><main><h1>今日の1本</h1><p class="lead">公開中の9本から、日付に合わせて1本を提示します。同じ動画を繰り返し見ることも、復習として大切です。</p>
 <div class="hero"><span class="today-mark" id="today-mark">今日の問い</span><p class="question" id="today-q"></p><p class="meta" id="today-meta"></p><p id="today-r"></p><p class="warn" id="today-w" hidden></p><p><a class="btn" id="today-link" href="quest-lv1.html">動画を見る（公式リンク）</a></p></div>
 <p class="meta">表示はお使いの端末の日付で決まります。記録や個人情報の保存はありません。</p>
 <script>
@@ -10,7 +10,10 @@ var pool=[
 {t:"紫キャベツの色の変化",m:"クエスト Lv1・理科・小3前後・1:25",q:"紫色の汁にレモンを入れると、色はどう変わる？",r:"短い時間で「予想→観察→仕組み」が体験できます。",u:"https://www.youtube.com/watch?v=NPlhypA-ojw",w:"お家の人と一緒に：家で試すときはお家の人と一緒に行い、実験に使ったものや石けん水は口に入れず、家の薬品同士を混ぜず、終わったら手を洗いましょう。"},
 {t:"かけ算なのになぜへるの？",m:"クエスト Lv2・算数・小6向け・8:18",q:"かけ算なのに、答えが元の数より小さくなることがあるのはなぜ？",r:"分数をかける意味に気づく入口です。",u:"https://www.youtube.com/watch?v=W7rChZ4sgQE"},
 {t:"パーセントってなんだろう？",m:"クエスト Lv2・算数・小5向け・8:59",q:"お店の「20%オフ」は、元の値段のどれくらい？",r:"日常の言葉と算数をつなげる、割合の入口です。",u:"https://www.youtube.com/watch?v=-C6sVzES94g"},
-{t:"電磁石の性質",m:"クエスト Lv2・理科・小5〜小6前後・7:22",q:"電気を流すと、磁石になるのはなぜ？",r:"目に見えない力の仕組みを実験映像で確かめます。",u:"https://www.eboard.jp/content/516/v/1/",w:"お家の人と一緒に：乾電池だけを使い、コンセントにつながず、ショートさせないでください。熱くなったらすぐ止めましょう。"}];
+{t:"電磁石の性質",m:"クエスト Lv2・理科・小5〜小6前後・7:22",q:"電気を流すと、磁石になるのはなぜ？",r:"目に見えない力の仕組みを実験映像で確かめます。",u:"https://www.eboard.jp/content/516/v/1/",w:"お家の人と一緒に：乾電池だけを使い、コンセントにつながず、ショートさせないでください。熱くなったらすぐ止めましょう。"},
+{t:"単位量当たりの大きさ",m:"クエスト Lv3・算数・小5向け・4:56",q:"2つの混み具合、どちらが混んでいるか比べるには？",r:"そろえて比べる考え方の入口です。",u:"https://www.youtube.com/watch?v=ri1O_26UB7E"},
+{t:"くもわの図",m:"クエスト Lv3・算数・小5向け・8:52",q:"割合の3つの式、図で見るとどうつながる？",r:"公式を図で整理する回です。意味も一緒に考えます。",u:"https://www.eboard.jp/content/273/v/8/"},
+{t:"理かるた② ものの燃え方・水よう液",m:"クエスト Lv3・理科・小6復習用・3:24",q:"ものが燃えるには、何が必要？",r:"短い復習で、燃焼と水よう液の要点を確かめます。",u:"https://www.youtube.com/watch?v=fNPe-QhKg64",w:"燃焼や水よう液の実験は家で真似せず、見るだけにしてください。"}];
 var d=new Date();var n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);var v=pool[n%pool.length];
 document.getElementById("today-mark").textContent="今日の1本："+v.t;
 document.getElementById("today-q").textContent=v.q;
