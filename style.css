@@ -1,0 +1,244 @@
+/* STEMクエスト サイト試作 共通スタイル
+   統一デザイン実装（2026-12-24 第34陣、品質レビュー37で共通トークンへ統一）
+   根拠: ../design-guidelines.md（余白60-70%・濃色5-10%・アクセント1-3%、レベル色は小面積のみ）
+         ../site-ui-design-proposal.md（朝の実験室、主役1つ、主ボタン1つ、色トークン）
+   外部フォント・外部画像・計測コードなし。システムフォントのみ。 */
+:root{
+  --bg:#fff9f0;--surface:#ffffff;--ink:#1f2a37;--muted:#52606d;
+  --primary:#0f4c5c;--link:#176b87;--accent:#f2c14e;--warm:#fff8e1;
+  --pale:#eaf2f8;--line:#dde5ee;
+  --note-bg:#fff3d6;--note-ink:#5b4a1f;
+  --warn-bg:#fdecec;--warn-ink:#b3261e;--warn-line:#b3261e;
+  --done-bg:#eaf4e4;--done-ink:#31572c;
+  --radius:16px; /* クエストLvは色分けしない（色相進化はポスターLvのみ） */
+}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  margin:0;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px}
+a{color:var(--link);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:4px}
+header a:focus-visible{outline-color:var(--accent)} /* 濃色ヘッダー上では黄が効く（第5弾） */
+header{background:var(--primary);color:#fff;padding:14px 16px 12px}
+.header-in{max-width:760px;margin:0 auto}
+.brand{font-weight:800;font-size:1.2rem;letter-spacing:.02em;display:inline}
+.tag{font-size:.88rem;opacity:.92;margin-left:10px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+nav a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);
+  border-radius:999px;padding:8px 14px;font-size:.92rem;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current]{background:#fff;color:var(--primary);font-weight:700}
+.trial{background:var(--pale);border-bottom:1px dashed var(--link);
+  padding:8px 16px;font-size:.88rem;color:var(--ink)}
+.trial-in{max-width:760px;margin:0 auto}
+main{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:1.9rem;line-height:1.35;margin:.2em 0 .5em}
+h2{font-size:1.25rem;line-height:1.4;margin:0 0 .5em}
+h3{font-size:1.05rem;line-height:1.4;margin:.2em 0 .4em}
+p{margin:.6em 0}
+.lead{font-size:1.05rem}
+.meta{color:var(--muted);font-size:.9rem}
+section{margin:28px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;margin:16px 0}
+.hero{background:var(--pale);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 20px;margin:20px 0}
+.hero .question{font-size:1.35rem;font-weight:800;line-height:1.5;margin:.4em 0}
+.today-mark{display:inline-block;background:var(--accent);color:var(--ink);
+  font-weight:800;font-size:.85rem;border-radius:999px;padding:2px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.grid .card{margin:0}
+.badge{display:inline-block;background:var(--pale);color:var(--ink);
+  border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700}
+.step{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--primary);margin:1.2em 0 .2em}
+.step .num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;
+  background:var(--primary);color:#fff;display:inline-flex;align-items:center;
+  justify-content:center;font-size:.9rem}
+.step:first-child{margin-top:0}
+.question-box{background:var(--warm);border-radius:12px;padding:14px 16px;
+  font-size:1.15rem;font-weight:700;line-height:1.6}
+.note{background:var(--note-bg);color:var(--note-ink);border:1px solid var(--accent);
+  border-radius:12px;padding:12px 14px;font-weight:700}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border:2px solid var(--warn-line);
+  border-radius:12px;padding:12px 14px;font-weight:700}
+button,.btn{display:inline-flex;align-items:center;min-height:48px;
+  background:var(--primary);color:#fff;border:0;border-radius:12px;
+  padding:10px 22px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none}
+.btn-sub{background:var(--surface);color:var(--primary);border:2px solid var(--primary)}
+button.done{background:var(--done-bg);color:var(--done-ink);border:2px solid var(--done-ink)}
+.map{list-style:none;margin:20px 0;padding:0 0 0 34px;position:relative}
+.map::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;border-left:3px dotted var(--link)}
+.map>li{position:relative;margin:0 0 18px}
+.map>li::before{content:"";position:absolute;left:-29px;top:22px;width:16px;height:16px;
+  border-radius:50%;background:var(--surface);border:3px solid var(--link)}
+.map .card{margin:0}
+ul,ol{padding-left:1.4em}
+li{margin:.45em 0}
+footer{max-width:760px;margin:0 auto;padding:20px 16px 44px;color:var(--muted);
+  font-size:.9rem;border-top:1px solid var(--line)}
+footer nav{margin:0 0 10px}
+footer nav a{color:var(--link);border:0;padding:8px 10px 8px 0;min-height:44px}
+@media (max-width:520px){
+  h1{font-size:1.55rem}
+  .hero .question{font-size:1.2rem}
+  .tag{display:block;margin-left:0}
+  main{padding-top:20px}
+}
+
+/* --- 第91陣 拡充（2026-12-24）: 索引・ポスター・FAQ、余白と読みやすさ ---
+   方針: 1画面1問い、濃色は小面積、色だけで意味を伝えない、連続日数・達成率なし */
+.skip{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--primary);
+  padding:10px 16px;border-radius:0 0 12px 0;font-weight:700;z-index:10}
+.skip:focus{left:0}
+main:focus{outline:none}
+.breadcrumb{font-size:.9rem;color:var(--muted);margin:0 0 8px}
+.breadcrumb a{color:var(--link)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat .num{display:block;font-size:1.7rem;font-weight:800;color:var(--primary);line-height:1.2}
+.stat .label{font-size:.9rem;color:var(--muted)}
+table.index{width:100%;border-collapse:collapse;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+table.index th,table.index td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.index th{background:var(--pale);font-size:.9rem}
+table.index tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border:1px solid var(--link);color:var(--primary);
+  border-radius:999px;padding:0 10px;font-size:.82rem;font-weight:700;white-space:nowrap}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:6px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+summary:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:4px}
+.bridge{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:24px 0}
+.discovery{background:var(--warm);border-radius:12px;padding:14px 16px;margin:16px 0}
+.discovery .mark{font-weight:800;color:var(--primary)}
+@media (max-width:520px){
+  .stat .num{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  header,footer,.trial,nav,.btn,button{display:none!important}
+  body{background:#fff} main{max-width:none;padding:0}
+  .card,.hero,.stat{border:1px solid #999;break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+
+/* --- サイト構築 第2弾（2026-12-24）: 見た目サンプル ---
+   note / Instagram / 今日の1本 / クエスト。自前SVGのみ、外部画像・フォントなし。
+   カテゴリ色は小面積のラベルだけに使う（design-guidelines §2.1）。 */
+.sample-frame{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 24px;margin:20px 0}
+.sample-title{font-size:1.6rem;line-height:1.4;margin:.4em 0 .6em}
+.cat{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:800;color:#fff}
+.cat-math{background:#2563a8}.cat-science{background:#2e7d4f}
+.fig{margin:20px 0}.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+.svg-label{font-size:20px;fill:var(--ink);font-weight:700}
+.svg-bar-bg{fill:var(--pale)}.svg-bar-math{fill:#2563a8}
+.svg-dots circle{fill:var(--primary)}
+.svg-flow rect{fill:var(--pale);stroke:var(--line)}
+.svg-flow-text text{font-size:22px;font-weight:800;fill:var(--primary);text-anchor:middle}
+.svg-arrow path{stroke:var(--link);stroke-width:4;stroke-linecap:round}
+.ig-frame{max-width:420px;margin:20px auto;background:var(--surface);
+  border:1px solid var(--line);border-radius:24px;padding:28px 24px;
+  aspect-ratio:4/5;display:flex;flex-direction:column}
+.ig-question{font-size:2rem;font-weight:800;line-height:1.45;margin:.5em 0}
+.ig-frame .fig{margin:auto 0}
+.ig-foot{font-weight:800;color:var(--primary);margin-top:auto}
+.ig-foot span{font-weight:400;color:var(--muted);font-size:.9rem}
+@media (max-width:520px){
+  .sample-frame{padding:20px 16px}.sample-title{font-size:1.35rem}
+  .ig-question{font-size:1.6rem}.ig-frame{padding:20px 16px}
+}
+
+/* --- サイト構築 第3弾（2026-12-24）: クエスト地図とポスターシリーズ ---
+   1画面1問い、余白多め、濃色は小面積。クエストLvは色分けせず文字で区別し、
+   色相の進化はポスターLvの小さな点だけに限定する（色だけで意味を伝えない）。 */
+.jumpnav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.jumpnav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;
+  border:1px solid var(--link);border-radius:999px;text-decoration:none;font-weight:700;
+  background:var(--surface)}
+.map-fig{margin:20px 0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px 16px}
+.map-fig svg{width:100%;height:auto;display:block}
+.map-fig figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+.svg-path{fill:none;stroke:var(--link);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 12}
+.svg-node{fill:var(--surface);stroke:var(--primary);stroke-width:4}
+.svg-node-empty{fill:var(--surface);stroke:var(--muted);stroke-width:4;stroke-dasharray:6 6}
+.svg-node-label{font-size:21px;font-weight:800;fill:var(--primary);text-anchor:middle}
+.svg-node-sub{font-size:17px;fill:var(--muted);text-anchor:middle}
+.svg-step{fill:var(--pale);stroke:var(--line)}
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.level-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.level-card h3{margin:.5em 0 .3em}
+.level-card p{margin:.3em 0}
+.level-dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--muted)}
+/* ポスターLvの色相進化（小面積の点のみ。最終色は印刷校正・視認テスト後に確定） */
+.pdot-1{background:#7fb069}.pdot-2{background:#5aa469}.pdot-3{background:#3d8b7a}
+.pdot-4{background:#2a9d8f}.pdot-5{background:#2186a8}.pdot-6{background:#2563a8}
+.pdot-7{background:#3a5a9c}.pdot-8{background:#5b4b9e}.pdot-9{background:#7b4397}
+.pdot-10{background:#9d3b72}.pdot-11{background:#b5443c}.pdot-12{background:#c46a1b}
+.level-bridge{font-size:.9rem;color:var(--muted)}
+@media (max-width:520px){.map-fig{padding:14px 8px}}
+
+/* --- サイト構築 第4弾（2026-12-24）: 記録・保護者・安全/選定方針と印刷 ---
+   1画面1問い、余白多め、濃色は小面積。入力欄は作らず、紙に手で書く欄だけを示す。 */
+.svg-flow-line{fill:none;stroke:var(--link);stroke-width:4;stroke-linecap:round}
+.svg-flow-hold{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9}
+.record-sheet{background:var(--surface);border:2px dashed var(--link);border-radius:var(--radius);
+  padding:24px 20px;margin:28px 0}
+.record-sheet h2{margin:.5em 0 .2em}
+.write-label{font-weight:800;color:var(--primary);margin:1.1em 0 0}
+.write-line{border-bottom:2px solid var(--line);height:2.2em}
+.write-line.short{max-width:220px}
+.write-box{border:2px solid var(--line);border-radius:12px;min-height:5.5em;margin-top:8px}
+.check-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:1.2em 0}
+.check-box{flex:0 0 auto;width:22px;height:22px;border:2px solid var(--primary);border-radius:5px;background:var(--surface)}
+.stamp-circle{margin-left:auto;width:84px;height:84px;border:2px dashed var(--accent);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  color:var(--note-ink);font-size:.85rem;font-weight:800;line-height:1.4}
+.print-only{display:none}
+@media (max-width:520px){
+  .record-sheet{padding:18px 14px}
+  .stamp-circle{margin-left:0}
+}
+
+/* 印刷点検（第4弾）: 画面用の導線を外し、紙で読める形にする。
+   実寸印刷・実機目視は未実施。A4想定の指定であり、確定仕様ではない。 */
+@page{size:A4;margin:14mm}
+@media print{
+  header,footer,.trial,.skip,.jumpnav,.bridge,.breadcrumb,nav,.btn,button{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt;line-height:1.65}
+  main{max-width:none;padding:0}
+  h1{font-size:20pt} h2{font-size:14pt} h3{font-size:12pt}
+  h1,h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  section{margin:14pt 0}
+  .card,.hero,.stat,.level-card,.sample-frame,.ig-frame,.map-fig,.discovery,.note,.warn{
+    border:1px solid #777;box-shadow:none;break-inside:avoid;
+    print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .card{break-inside:auto} /* 長い方針カードが1ページに収まらない場合の空白を避ける */
+  .grid,.level-grid,.stats{display:block}
+  .grid .card,.level-card,.stat{margin:0 0 10pt}
+  figure,table.index,.record-sheet{break-inside:avoid}
+  .record-sheet{border:2px dashed #333;border-radius:0;padding:16pt;break-before:page}
+  .print-only{display:block;font-size:9pt;color:#333;margin:0 0 8pt}
+  .write-line{border-bottom:1.5pt solid #999}
+  .write-box{border:1.5pt solid #999;min-height:64pt}
+  .check-box{border-color:#333}
+  .stamp-circle{border-color:#777;color:#333}
+  a{color:#000;text-decoration:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+  details{border:1px solid #999}
+  summary{padding:6pt 0}
+}
+
+/* --- サイト構築 第5弾（2026-12-24）: 全15ページ統一デザイン最終点検 ---
+   余白・文字階層・導線の不統一をそろえる。色トークンは変更なし
+   （文字色の組み合わせは全てコントラスト比4.5以上を計算確認。
+     フォーカス枠だけ、背景に対して弱かった黄から主色へ変更した）。 */
+.brand{color:#fff;text-decoration:none;display:inline-block;padding:6px 0} /* ブランド名からトップへ戻れる導線 */
+main>p:first-child{margin-top:0} /* パンくず／バッジ／見出しの上余白をそろえる */
+.card h3{margin-top:.5em} /* バッジ→見出しの間隔をレベルカードとそろえる */
+.step{font-size:1.05rem} /* 手順見出し（h2/h3化しても見た目の階層を保つ） */
+footer nav a[aria-current]{font-weight:800;color:var(--primary);
+  text-decoration:underline;text-underline-offset:3px}
+.table-wrap{overflow-x:auto;border-radius:var(--radius)} /* 狭幅では列を消さず横スクロール */
+.table-wrap table.index{min-width:560px}
